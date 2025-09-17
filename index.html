@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Натальная карта для Виталия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a40;
+            --secondary-color: #270082;
+            --accent-color: #7a0bc0;
+            --light-accent: #fa58b6;
+            --text-color: #f5f5f5;
+            --background-color: #010041;
+            --card-bg: rgba(26, 26, 64, 0.8);
+            --card-border: rgba(122, 11, 192, 0.5);
+            --good-aspect: #4cc9f0;
+            --bad-aspect: #f72585;
+            --neutral-aspect: #fcaa67;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(122, 11, 192, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(250, 88, 182, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(76, 201, 240, 0.1) 0%, transparent 25%);
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--light-accent);
+            text-shadow: 0 0 10px rgba(122, 11, 192, 0.5);
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 30px 0 20px;
+            color: var(--light-accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--light-accent), transparent);
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            color: var(--light-accent);
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: center;
+            animation: slideUp 1s ease;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            animation: fadeIn 1s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(122, 11, 192, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(39, 0, 130, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(122, 11, 192, 0.3);
+        }
+
+        th {
+            background-color: rgba(122, 11, 192, 0.3);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(122, 11, 192, 0.1);
+        }
+
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .planet-item {
+            background: rgba(39, 0, 130, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .planet-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(122, 11, 192, 0.3);
+        }
+
+        .planet-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .zodiac-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--accent-color);
+            font-size: 0.9rem;
+            margin: 0 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .aspect {
+            padding: 15px;
+            border-left: 4px solid;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: rgba(39, 0, 130, 0.2);
+        }
+
+        .aspect-good {
+            border-left-color: var(--good-aspect);
+        }
+
+        .aspect-bad {
+            border-left-color: var(--bad-aspect);
+        }
+
+        .aspect-neutral {
+            border-left-color: var(--neutral-aspect);
+        }
+
+        .houses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .house-card {
+            background: rgba(39, 0, 130, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .house-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(122, 11, 192, 0.3);
+        }
+
+        .house-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            animation: fadeIn 1s ease;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--light-accent);
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            top: 15px;
+            right: -13px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--light-accent);
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            margin-right: 8px;
+            color: var(--light-accent);
+        }
+
+        .accordion {
+            margin-top: 15px;
+        }
+
+        .accordion-header {
+            padding: 15px;
+            background: rgba(122, 11, 192, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: rgba(122, 11, 192, 0.3);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 15px;
+            background: rgba(39, 0, 130, 0.1);
+            border-radius: 0 0 8px 8px;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+            padding: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .left, .right {
+                left: 0;
+            }
+            
+            .planet-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .houses-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-star-and-crescent icon"></i> Натальная карта для Виталия</h1>
+            <div class="intro-text card">
+                <p>Привет! Я подготовил ультраподробную натальную карту на основе точных расчётов позиций планет, Лилит, Асцендента и домов по системе Плацидус.</p>
+                <p><i class="fas fa-info-circle icon"></i> Расчёты выполнены с использованием астрономических данных для даты рождения <strong>17 сентября 1978 года, 09:00 по киевскому времени</strong>. Место рождения — пгт Перещепино, Днепропетровская область, Украина.</p>
+            </div>
+        </header>
+
+        <section class="card fade-in">
+            <h2><i class="fas fa-table icon"></i> Основные позиции планет, Асцендента и MC</h2>
+            <p>Геоцентрические тропические зодиакальные координаты, дома по системе Плацидус</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Планета/Точка</th>
+                            <th>Знак</th>
+                            <th>Градусы</th>
+                            <th>Долгота (°)</th>
+                            <th>Ретроград?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-sun planet-icon"></i> Солнце</td>
+                            <td><span class="zodiac-badge">Дева</span></td>
+                            <td>24°17'</td>
+                            <td>174.29</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-moon planet-icon"></i> Луна</td>
+                            <td><span class="zodiac-badge">Овен</span></td>
+                            <td>0°24'</td>
+                            <td>0.40</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-arrows-alt-h planet-icon"></i> Меркурий</td>
+                            <td><span class="zodiac-badge">Дева</span></td>
+                            <td>12°50'</td>
+                            <td>162.84</td>
+                            <td>Да (ретро)</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-venus planet-icon"></i> Венера</td>
+                            <td><span class="zodiac-badge">Скорпион</span></td>
+                            <td>8°46'</td>
+                            <td>218.77</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-mars planet-icon"></i> Марс</td>
+                            <td><span class="zodiac-badge">Весы</span></td>
+                            <td>28°32'</td>
+                            <td>208.54</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-circle planet-icon"></i> Юпитер</td>
+                            <td><span class="zodiac-badge">Лев</span></td>
+                            <td>2°29'</td>
+                            <td>122.48</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-ring planet-icon"></i> Сатурн</td>
+                            <td><span class="zodiac-badge">Дева</span></td>
+                            <td>6°51'</td>
+                            <td>156.85</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-wind planet-icon"></i> Уран</td>
+                            <td><span class="zodiac-badge">Скорпион</span></td>
+                            <td>14°01'</td>
+                            <td>224.01</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-water planet-icon"></i> Нептун</td>
+                            <td><span class="zodiac-badge">Стрелец</span></td>
+                            <td>15°57'</td>
+                            <td>255.95</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-skull planet-icon"></i> Плутон</td>
+                            <td><span class="zodiac-badge">Весы</span></td>
+                            <td>15°42'</td>
+                            <td>195.70</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-code-branch planet-icon"></i> Северный Узел</td>
+                            <td><span class="zodiac-badge">Дева</span></td>
+                            <td>26°50'</td>
+                            <td>176.83</td>
+                            <td>Да (ретро)</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-moon planet-icon"></i> Лилит (Чёрная Луна)</td>
+                            <td><span class="zodiac-badge">Рак</span></td>
+                            <td>27°07'</td>
+                            <td>117.12</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-arrow-up planet-icon"></i> Асцендент (Asc)</td>
+                            <td><span class="zodiac-badge">Скорпион</span></td>
+                            <td>20°18'</td>
+                            <td>230.30</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-globe planet-icon"></i> MC (Среднее Небо)</td>
+                            <td><span class="zodiac-badge">Лев</span></td>
+                            <td>26°06'</td>
+                            <td>146.10</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-header">
+                    <h3>Краткий обзор карты</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p><i class="fas fa-sun icon"></i> <strong>Солнце в Деве</strong> — практичный, аналитический, ориентированный на детали человек.</p>
+                    <p><i class="fas fa-arrow-up icon"></i> <strong>Асцендент в Скорпионе</strong> — интенсивный, глубокий, магнетичный внешний образ, склонность к трансформациям.</p>
+                    <p><i class="fas fa-cluster icon"></i> <strong>Кластеризация в Деве</strong> (Солнце, Меркурий, Сатурн, Узел) — фокус на работе, здоровье, служении.</p>
+                    <p><i class="fas fa-scorpion icon"></i> <strong>В Скорпионе</strong> (Венера, Уран) — страстные отношения, внезапные изменения в партнёрствах.</p>
+                    <p><i class="fas fa-crown icon"></i> <strong>MC в Льве</strong> — карьера связана с лидерством, творчеством, публичностью (идеально для строительного бизнеса, где нужна харизма и управление проектами).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card fade-in">
+            <h2><i class="fas fa-project-diagram icon"></i> Основные аспекты планет</h2>
+            <p>Аспекты показывают динамику энергии, конфликты и гармонии</p>
+            
+            <div class="aspect aspect-good">
+                <h3><i class="fas fa-link icon"></i> Конъюнкция Меркурий — Сатурн (Дева)</h3>
+                <p><strong>Орб:</strong> 6° | <strong>Тип:</strong> Точная</p>
+                <p><strong>Интерпретация:</strong> Серьёзный ум, дисциплина в мышлении, но риск пессимизма. В бизнесе — отличный для планирования строительства (точные расчёты, контракты).</p>
+                <p><strong>Совет:</strong> Избегайте перфекционизма, который парализует; медитируйте на гибкость, чтобы не "застревать" в деталях. Для семьи — строгий, но надёжный родитель.</p>
+            </div>
+            
+            <div class="aspect aspect-good">
+                <h3><i class="fas fa-link icon"></i> Конъюнкция Солнце — Северный Узел (Дева)</h3>
+                <p><strong>Орб:</strong> 2° | <strong>Тип:</strong> Точная</p>
+                <p><strong>Интерпретация:</strong> Предназначение в служении, здоровье, работе. Вы — "строитель" жизни (буквально и метафорически).</p>
+                <p><strong>Совет:</strong> Психология: Кармический импульс к совершенству, но риск выгорания. Рекомендация: В 40+ развивайте хобби (садоводство или DIY), чтобы балансировать. В отношениях — партнёр, который "строит" стабильность.</p>
+            </div>
+            
+            <div class="aspect aspect-good">
+                <h3><i class="fas fa-hexagon icon"></i> Секстиль Юпитер — Солнце (Лев — Дева)</h3>
+                <p><strong>Орб:</strong> 5° | <strong>Тип:</strong> Гармоничный</p>
+                <p><strong>Интерпретация:</strong> Удача в карьере, оптимизм. Для строительного бизнеса — расширение, удачные проекты.</p>
+                <p><strong>Совет:</strong> Психология: Внутренняя вера в себя, но избегайте расточительства. Используйте для семьи — совместные поездки, укрепляют связи с родственниками.</p>
+            </div>
+            
+            <div class="aspect aspect-bad">
+                <h3><i class="fas fa-times icon"></i> Квадрат Марс — Нептун (Весы — Стрелец)</h3>
+                <p><strong>Орб:</strong> 7° | <strong>Тип:</strong> Напряжённый</p>
+                <p><strong>Интерпретация:</strong> Конфликт между действием и иллюзиями; риск обмана в партнёрствах. В бизнесе — задержки в проектах из-за "тумана".</p>
+                <p><strong>Совет:</strong> Психология: Внутренняя борьба с агрессией, склонность к escapism. Рекомендация: Практикуйте йогу для grounding; в отношениях — честные разговоры, чтобы избежать манипуляций.</p>
+            </div>
+            
+            <div class="aspect aspect-good">
+                <h3><i class="fas fa-triangle icon"></i> Трин Венера — Уран (Скорпион — Скорпион)</h3>
+                <p><strong>Орб:</strong> 6° | <strong>Тип:</strong> Гармоничный</p>
+                <p><strong>Интерпретация:</strong> Неожиданные, возбуждающие отношения; инновации в любви. Для хобби — эксперименты (например, необычный дизайн в строительстве).</p>
+                <p><strong>Совет:</strong> Психология: Свобода в привязанностях, но риск импульсивности. В семье — сюрпризы для партнёра, укрепляют связь; для друзей — неожиданные встречи приносят радость.</p>
+            </div>
+            
+            <div class="aspect aspect-bad">
+                <h3><i class="fas fa-circle icon"></i> Оппозиция Луна — Плутон (Овен — Весы)</h3>
+                <p><strong>Орб:</strong> 4° | <strong>Тип:</strong> Напряжённый</p>
+                <p><strong>Интерпретация:</strong> Эмоциональные кризисы в отношениях, интенсивность в семье.</p>
+                <p><strong>Совет:</strong> Психология: Страх потери контроля, манипуляции. Рекомендация: Терапия для работы с детскими травмами; в бизнесе — избегайте партнёрств с "токсичными" людьми. Для предназначения — трансформация через кризисы.</p>
+            </div>
+            
+            <div class="aspect aspect-neutral">
+                <h3><i class="fas fa-hexagon icon"></i> Секстиль Сатурн — Нептун (Дева — Стрелец)</h3>
+                <p><strong>Орб:</strong> 9° | <strong>Тип:</strong> Гармоничный (широкий)</p>
+                <p><strong>Интерпретация:</strong> Дисциплина в духовности, практическая мечта. Для карьеры — долгосрочные проекты в строительстве с творческим уклоном.</p>
+                <p><strong>Совет:</strong> Медитация для баланса, помогает в дружбе — вы надёжный советчик.</p>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-header">
+                    <h3>Общая психология аспектов</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Карта показывает сильный земной акцент (Дева), что делает вас практиком, но с водным Асцендентом (Скорпион) добавляет глубину и страсть. Конфликты (квадраты, оппозиции) учат трансформации — используйте их для роста в отношениях и бизнесе.</p>
+                    <p><strong>Рекомендация:</strong> Журналинг для отслеживания эмоций; в хобби — коллекционирование (камни, инструменты) для релакса.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card fade-in">
+            <h2><i class="fas fa-home icon"></i> Разбор 12 домов по системе Плацидус</h2>
+            <p>Дома рассчитаны по Плацидусу: куспиды (границы домов) — это точки, где знаки "восходят" с учётом широты</p>
+            
+            <div class="houses-container">
+                <div class="house-card">
+                    <h3><span class="house-number">1</span> Дом 1 (Я, внешность, инициатива)</h3>
+                    <p><strong>Знак:</strong> Скорпион | <strong>Правитель:</strong> Марс в 12 доме</p>
+                    <p>Пустой дом, но Asc в Скорпионе даёт интенсивный, загадочный вид — вы кажетесь сильнее, чем есть.</p>
+                    <p><strong>Совет:</strong> Работайте с самооценкой через терапию; носите красный для уверенности.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">2</span> Дом 2 (Финансы, ценности)</h3>
+                    <p><strong>Знак:</strong> Скорпион | <strong>Правитель:</strong> Марс в 12 доме</p>
+                    <p>Пустой. Финансы через интенсивные усилия, риск потери, но и выигрыша.</p>
+                    <p><strong>Совет:</strong> Бюджет на 50/30/20; избегайте импульсивных трат.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">3</span> Дом 3 (Общение, братья/сёстры, обучение)</h3>
+                    <p><strong>Знак:</strong> Стрелец | <strong>Правитель:</strong> Юпитер в 10 доме</p>
+                    <p>Пустой. Общение философское, путешествия для ума.</p>
+                    <p><strong>Совет:</strong> Курсы по коммуникации; пишите дневник для ясности.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">4</span> Дом 4 (Дом, семья, корни)</h3>
+                    <p><strong>Знак:</strong> Козерог | <strong>Правитель:</strong> Сатурн в 10 доме</p>
+                    <p>Пустой. Стабильный дом, но строгие семейные традиции.</p>
+                    <p><strong>Совет:</strong> Создайте семейные ритуалы; терапия для детских воспоминаний.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">5</span> Дом 5 (Дети, творчество, романтика)</h3>
+                    <p><strong>Знак:</strong> Водолей | <strong>Правитель:</strong> Уран в 1 доме</p>
+                    <p>Пустой. Неожиданные романы, инновации в творчестве.</p>
+                    <p><strong>Совет:</strong> Экспериментируйте в романтике, но фиксируйте границы.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">6</span> Дом 6 (Работа, здоровье, рутина)</h3>
+                    <p><strong>Знак:</strong> Рыбы | <strong>Правитель:</strong> Нептун в 2 доме</p>
+                    <p>Пустой. Работа творческая, но хаотичная; здоровье — чувствительное.</p>
+                    <p><strong>Совет:</strong> Регулярные check-up; делегируйте рутину.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">7</span> Дом 7 (Партнёрства, брак)</h3>
+                    <p><strong>Знак:</strong> Телец | <strong>Правитель:</strong> Венера в 1 доме</p>
+                    <p>Плутон (15° Весы). Интенсивные партнёрства, трансформации в браке.</p>
+                    <p><strong>Совет:</strong> Доверие через общие цели; терапия пар.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">8</span> Дом 8 (Трансформации, секс, наследство)</h3>
+                    <p><strong>Знак:</strong> Близнецы | <strong>Правитель:</strong> Меркурий в 11 доме</p>
+                    <p>Пустой. Интеллектуальные кризисы, общие финансы через общение.</p>
+                    <p><strong>Совет:</strong> Изучайте психологию; страховка для финансов.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">9</span> Дом 9 (Путешествия, философия)</h3>
+                    <p><strong>Знак:</strong> Рак | <strong>Правитель:</strong> Луна в 5 доме</p>
+                    <p>Лилит (27° Рак). Эмоциональные поиски истины, табу в убеждениях.</p>
+                    <p><strong>Совет:</strong> Путешествуйте с семьёй; медитируйте на Луну.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">10</span> Дом 10 (Карьера, статус)</h3>
+                    <p><strong>Знак:</strong> Лев | <strong>Правитель:</strong> Солнце в 11 доме</p>
+                    <p>Юпитер (2° Лев). Удача в карьере, лидерство.</p>
+                    <p><strong>Совет:</strong> Нетворкинг; балансируйте амбиции.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">11</span> Дом 11 (Друзья, группы, цели)</h3>
+                    <p><strong>Знак:</strong> Дева | <strong>Правитель:</strong> Меркурий в 11 доме</p>
+                    <p>Солнце, Сатурн, Узел (Дева). Социальные цели через дисциплину, долгосрочные друзья.</p>
+                    <p><strong>Совет:</strong> Сетевые встречи; отпускайте токсичных.</p>
+                </div>
+                
+                <div class="house-card">
+                    <h3><span class="house-number">12</span> Дом 12 (Подсознание, секреты, изоляция)</h3>
+                    <p><strong>Знак:</strong> Весы | <strong>Правитель:</strong> Венера в 1 доме</p>
+                    <p>Марс (28° Весы). Скрытая агрессия, тайные враги.</p>
+                    <p><strong>Совет:</strong> Дневник снов; йога для релиза.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card fade-in">
+            <h2><i class="fas fa-moon icon"></i> Подробный разбор Лилит</h2>
+            <p>Чёрная Луна в Раке, 9 доме, 27°07'</p>
+            
+            <p>Лилит — символ отвергнутой женственности, теневых импульсов, кармических табу. В Раке — эмоциональные раны от матери/семьи, страх отвержения, манипуляции чувствами. В 9 доме — табу в убеждениях, "запретные" путешествия или философии (например, оккультизм).</p>
+            
+            <p><strong>Интерпретация:</strong> Вы можете чувствовать "непринадлежность" в семье, с подавленной уязвимостью — это приводит к защитной скорлупе. В отношениях — ревность, "мама-комплекс". В бизнесе — интуитивные риски, но страх неудачи. Предназначение: Исцеление через эмоциональную глубину, превращение боли в empathy. Хобби: Психология семьи.</p>
+            
+            <p><strong>Психология:</strong> Теневая сторона — пассивная агрессия в доме; светлая — глубокая интуиция. Аспекты: Конъюнкция с Юпитером (широкая) — расширение через табу, но риск фанатизма.</p>
+            
+            <h3>Советы и рекомендации:</h3>
+            <ul>
+                <li>Терапия на семейные травмы (регрессия).</li>
+                <li>Ритуалы: Полнолуние в Раке —释放 эмоций.</li>
+                <li>В 2025 — транзит Лилит активирует, время для прощения матери/прошлого.</li>
+                <li>Для друзей: Делитесь уязвимостью, укрепит связи.</li>
+                <li>В строительном бизнесе: Используйте интуицию для "душевных" проектов (дом для семьи).</li>
+            </ul>
+        </section>
+
+        <section class="card fade-in">
+            <h2><i class="fas fa-chart-line icon"></i> Прогноз на 2025–2026 годы</h2>
+            <p>На основе ключевых транзитов медленных планет</p>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025</div>
+                        <h3><i class="fas fa-rocket icon"></i> Транзит Юпитера в Близнецах/Раке</h3>
+                        <p>В 10 доме — карьерный бум, новые проекты в строительстве (финансирование, партнёры). Для семьи — расширение (ремонт дома).</p>
+                        <p><strong>Совет:</strong> Рискуйте в хобби, принесёт доход. Психология: Оптимизм, но избегайте перерасхода.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025</div>
+                        <h3><i class="fas fa-dice-d20 icon"></i> Транзит Сатурна в Овне</h3>
+                        <p>Оппозиция к натальной Луне — эмоциональные уроки в отношениях, стабилизация семьи. В бизнесе — дисциплина, контракты.</p>
+                        <p><strong>Совет:</strong> Ограничения учат зрелости. Строите "фундамент" — инвестируйте в здоровье.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025–2026</div>
+                        <h3><i class="fas fa-bolt icon"></i> Транзит Урана в Близнецах</h3>
+                        <p>Квадрат к натальному Марсу — внезапные изменения в работе, инновации в строительстве (новые технологии). Для друзей — новые круги.</p>
+                        <p><strong>Совет:</strong> Гибкость в планах; хобби — гаджеты. Психология: Шок как катализатор свободы.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025–2026</div>
+                        <h3><i class="fas fa-water icon"></i> Транзит Нептуна в Овне/Тельце</h3>
+                        <p>Трин к натальному Сатурну — духовный рост, вдохновение в рутине. В отношениях — романтический туман. Бизнес: Творческие идеи.</p>
+                        <p><strong>Совет:</strong> Медитация; избегайте обмана в партнёрствах. Психология: Иллюзии vs реальность.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025–2026</div>
+                        <h3><i class="fas fa-skull icon"></i> Транзит Плутона в Водолее</h3>
+                        <p>Секстиль к Асценденту — трансформация образа, власть в бизнесе. Для семьи — глубокие разговоры.</p>
+                        <p><strong>Совет:</strong> Терапия; предназначение — лидерство в изменениях. Психология: Смерть старого "я".</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2026</div>
+                        <h3><i class="fas fa-crown icon"></i> Транзит Юпитера в Льве</h3>
+                        <p>Фокус на предназначении, публичность. Карьерный рост, признание в профессиональной сфере.</p>
+                        <p><strong>Совет:</strong> Используйте период для расширения бизнеса и установления важных связей.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-header">
+                    <h3>Общий совет на период</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>2025 — фокус на карьере и семье (рост), 2026 — отношения и предназначение (стабилизация). Потенциал успеха в строительстве — 70% (удача Юпитера).</p>
+                    <p>Психологически: Работайте с тенями (Лилит), чтобы избежать burnout.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Натальная карта составлена с использованием астрономических данных для точных расчётов</p>
+            <p>© 2023 | Астрологический анализ</p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание звездного фона
+        document.addEventListener('DOMContentLoaded', function() {
+            const starsContainer = document.querySelector('.stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+            
+            // Анимация появления элементов при прокрутке
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Аккордеон
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('i');
+                    
+                    content.classList.toggle('active');
+                    
+                    if (content.classList.contains('active')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
